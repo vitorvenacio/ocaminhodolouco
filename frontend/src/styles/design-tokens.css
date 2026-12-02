@@ -1,0 +1,145 @@
+/* Caminho do Louco • Design System v1.0
+   Tema padrão: Pergaminho. Tema escuro: data-theme="dark" no <html>.
+   Carregue Space Mono e DM Sans pelo projeto, preferencialmente de forma local. */
+:root {
+  color-scheme: light;
+  /* Paleta de marca (não usar diretamente em texto sem verificar contraste). */
+  --cdl-parchment: #F3EBDD;
+  --cdl-obsidian: #27251F;
+  --cdl-sage: #A9B68A;
+  --cdl-terracotta: #D49B71;
+  --cdl-amethyst: #B4A3CE;
+  --cdl-gold: #DEC080;
+
+  /* Tokens semânticos. Componentes consomem estes tokens. */
+  --cdl-bg: var(--cdl-parchment);
+  --cdl-surface: #FAF5EB;
+  --cdl-surface-muted: #E7E4D4;
+  --cdl-text: var(--cdl-obsidian);
+  --cdl-text-muted: #675E51;
+  --cdl-border: #A69B89;
+  --cdl-outline: #27251F;
+  --cdl-primary: var(--cdl-sage);
+  --cdl-on-primary: #27251F;
+  --cdl-primary-hover: #96A574;
+  --cdl-secondary: var(--cdl-terracotta);
+  --cdl-on-secondary: #27251F;
+  --cdl-accent: var(--cdl-amethyst);
+  --cdl-on-accent: #27251F;
+  --cdl-highlight: var(--cdl-gold);
+  --cdl-on-highlight: #27251F;
+  --cdl-success: #355D3C;
+  --cdl-error: #A53135;
+  --cdl-focus: #4D6136;
+
+  --cdl-font-display: 'Space Mono', 'Courier New', monospace;
+  --cdl-font-body: 'DM Sans', system-ui, sans-serif;
+  --cdl-size-xs: .75rem;
+  --cdl-size-sm: .875rem;
+  --cdl-size-base: 1rem;
+  --cdl-size-lg: 1.25rem;
+  --cdl-size-xl: 1.5rem;
+  --cdl-size-2xl: clamp(1.75rem, 4vw, 2.5rem);
+  --cdl-leading-body: 1.6;
+  --cdl-leading-heading: 1.25;
+
+  --cdl-space-1: .25rem;
+  --cdl-space-2: .5rem;
+  --cdl-space-3: .75rem;
+  --cdl-space-4: 1rem;
+  --cdl-space-5: 1.25rem;
+  --cdl-space-6: 1.5rem;
+  --cdl-space-8: 2rem;
+  --cdl-space-12: 3rem;
+  --cdl-radius-sm: 6px;
+  --cdl-radius-md: 10px;
+  --cdl-radius-lg: 16px;
+  --cdl-radius-xl: 24px;
+  --cdl-radius-pill: 999px;
+  --cdl-stroke: 2px;
+  --cdl-shadow: 3px 4px 0 var(--cdl-outline);
+  --cdl-transition: 150ms ease;
+  --cdl-touch-target: 44px;
+  --cdl-sidebar-width: 17rem;
+  --cdl-content-width: 72rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cdl-bg: #27251F;
+  --cdl-surface: #323028;
+  --cdl-surface-muted: #3B392F;
+  --cdl-text: #F3EBDD;
+  --cdl-text-muted: #C6BDAE;
+  --cdl-border: #746F60;
+  --cdl-outline: #E4D8BF;
+  --cdl-primary: #A9B68A;
+  --cdl-on-primary: #27251F;
+  --cdl-primary-hover: #BAC69F;
+  --cdl-success: #B0D5AE;
+  --cdl-error: #FFABAB;
+  --cdl-focus: #DEC080;
+  --cdl-shadow: 3px 4px 0 #100F0C;
+}
+
+/* Componentes de referência, sem dependência de framework. */
+.cdl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cdl-space-2);
+  min-height: var(--cdl-touch-target);
+  padding: var(--cdl-space-3) var(--cdl-space-4);
+  border: var(--cdl-stroke) solid var(--cdl-outline);
+  border-radius: var(--cdl-radius-md);
+  background-color: var(--cdl-primary);
+  color: var(--cdl-on-primary);
+  font: 700 var(--cdl-size-sm)/1.35 var(--cdl-font-display);
+  box-shadow: var(--cdl-shadow);
+  cursor: pointer;
+  transition: transform var(--cdl-transition), box-shadow var(--cdl-transition), background-color var(--cdl-transition);
+}
+.cdl-button:hover:not(:disabled) { background: var(--cdl-primary-hover); }
+.cdl-button:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: none; }
+.cdl-button--secondary { background: var(--cdl-surface); color: var(--cdl-text); }
+.cdl-button--secondary:hover:not(:disabled) { background: var(--cdl-surface-muted); }
+.cdl-button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.cdl-card {
+  background: var(--cdl-surface);
+  color: var(--cdl-text);
+  border: 1px solid var(--cdl-border);
+  border-radius: var(--cdl-radius-lg);
+  padding: var(--cdl-space-4);
+}
+.cdl-card--interactive { border: var(--cdl-stroke) solid var(--cdl-outline); box-shadow: var(--cdl-shadow); }
+.cdl-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cdl-touch-target);
+  padding: var(--cdl-space-3);
+  border: 1px solid var(--cdl-outline);
+  border-radius: var(--cdl-radius-md);
+  background: var(--cdl-surface);
+  color: var(--cdl-text);
+  font: inherit;
+}
+.cdl-input::placeholder { color: var(--cdl-text-muted); }
+.cdl-input[aria-invalid="true"] { border-color: var(--cdl-error); }
+.cdl-button:focus-visible, .cdl-input:focus-visible, .cdl-card--interactive:focus-visible {
+  outline: 3px solid var(--cdl-focus);
+  outline-offset: 3px;
+}
+.cdl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdl-space-1);
+  padding: var(--cdl-space-1) var(--cdl-space-3);
+  border: 1px solid var(--cdl-outline);
+  border-radius: var(--cdl-radius-pill);
+  background: var(--cdl-accent);
+  color: var(--cdl-on-accent);
+  font: 700 var(--cdl-size-xs)/1.5 var(--cdl-font-display);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cdl-button { transition: none; }
+}

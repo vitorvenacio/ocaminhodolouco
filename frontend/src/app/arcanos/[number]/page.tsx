@@ -1,0 +1,5 @@
+import ArcanaArticle from "../../../components/arcana-article";
+import ArcanaImage from "../../../components/arcana-image";
+import {notFound} from "next/navigation";import Link from "next/link";import {majorArcana} from "../../../data/major-arcana";
+export function generateStaticParams(){return majorArcana.map(a=>({number:String(a.number)}));}
+export default async function Detail({params}:{params:Promise<{number:string}>}){const {number}=await params;const a=majorArcana.find(a=>String(a.number)===number);if(!a)notFound();return <article className="reading-page"><Link className="back-link" href="/arcanos">← Biblioteca dos arcanos</Link><div className="cdl-card arcana-detail"><p className="eyebrow">ARCANO MAIOR</p><span className="arcana-number">{a.numeral}</span><h1>{a.name}</h1><ArcanaImage number={a.number} size="detail"/><p className="page-intro">{a.article?.subtitle ?? a.description}</p>{a.number===0&&<p className="cdl-badge">Liberdade · Início · Potencial</p>}{a.article && <ArcanaArticle sections={a.article.sections} />}</div></article>;}

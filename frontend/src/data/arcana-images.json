@@ -1,0 +1,310 @@
+[
+    {
+        "number":  0,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/00_louco_chibi.png",
+        "width":  362,
+        "height":  518
+    },
+    {
+        "number":  1,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/01_mago_chibi.png",
+        "width":  363,
+        "height":  518
+    },
+    {
+        "number":  2,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/02_sacerdotisa_chibi.png",
+        "width":  361,
+        "height":  518
+    },
+    {
+        "number":  3,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/03_imperatriz_chibi.png",
+        "width":  362,
+        "height":  518
+    },
+    {
+        "number":  4,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/04_imperador_chibi.png",
+        "width":  362,
+        "height":  505
+    },
+    {
+        "number":  5,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/05_hierofante_chibi.png",
+        "width":  363,
+        "height":  505
+    },
+    {
+        "number":  6,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/06_enamorados_chibi.png",
+        "width":  361,
+        "height":  505
+    },
+    {
+        "number":  7,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/07_carro_chibi.png",
+        "width":  362,
+        "height":  505
+    },
+    {
+        "number":  8,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/08_forca_chibi.png",
+        "width":  362,
+        "height":  544
+    },
+    {
+        "number":  9,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/09_eremita_chibi.png",
+        "width":  363,
+        "height":  544
+    },
+    {
+        "number":  10,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/10_roda_da_fortuna_chibi.png",
+        "width":  360,
+        "height":  544
+    },
+    {
+        "number":  11,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/11_justica_chibi.png",
+        "width":  363,
+        "height":  544
+    },
+    {
+        "number":  12,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/12_enforcado_chibi.png",
+        "width":  362,
+        "height":  469
+    },
+    {
+        "number":  13,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/13_morte_chibi.png",
+        "width":  362,
+        "height":  469
+    },
+    {
+        "number":  14,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/14_temperanca_chibi.png",
+        "width":  362,
+        "height":  469
+    },
+    {
+        "number":  15,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/15_diabo_chibi.png",
+        "width":  362,
+        "height":  469
+    },
+    {
+        "number":  16,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/16_torre_chibi.png",
+        "width":  362,
+        "height":  460
+    },
+    {
+        "number":  17,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/17_estrela_chibi.png",
+        "width":  363,
+        "height":  460
+    },
+    {
+        "number":  18,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/18_lua_chibi.png",
+        "width":  361,
+        "height":  460
+    },
+    {
+        "number":  19,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/19_sol_chibi.png",
+        "width":  362,
+        "height":  460
+    },
+    {
+        "number":  20,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/20_julgamento_chibi.png",
+        "width":  627,
+        "height":  494
+    },
+    {
+        "number":  21,
+        "variant":  "chibi",
+        "src":  "/images/arcanos/Chibi/21_mundo_chibi.png",
+        "width":  627,
+        "height":  494
+    },
+    {
+        "number":  0,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/00_louco.png",
+        "width":  362,
+        "height":  568
+    },
+    {
+        "number":  1,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/01_mago.png",
+        "width":  363,
+        "height":  568
+    },
+    {
+        "number":  2,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/02_sacerdotisa.png",
+        "width":  361,
+        "height":  568
+    },
+    {
+        "number":  3,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/03_imperatriz.png",
+        "width":  362,
+        "height":  568
+    },
+    {
+        "number":  4,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/04_imperador.png",
+        "width":  362,
+        "height":  581
+    },
+    {
+        "number":  5,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/05_hierofante.png",
+        "width":  363,
+        "height":  581
+    },
+    {
+        "number":  6,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/06_enamorados.png",
+        "width":  361,
+        "height":  581
+    },
+    {
+        "number":  7,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/07_carro.png",
+        "width":  362,
+        "height":  581
+    },
+    {
+        "number":  8,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/08_forca.png",
+        "width":  362,
+        "height":  542
+    },
+    {
+        "number":  9,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/09_eremita.png",
+        "width":  363,
+        "height":  542
+    },
+    {
+        "number":  10,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/10_roda_da_fortuna.png",
+        "width":  360,
+        "height":  542
+    },
+    {
+        "number":  11,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/11_justica.png",
+        "width":  363,
+        "height":  542
+    },
+    {
+        "number":  12,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/12_enforcado.png",
+        "width":  362,
+        "height":  617
+    },
+    {
+        "number":  13,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/13_morte.png",
+        "width":  362,
+        "height":  617
+    },
+    {
+        "number":  14,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/14_temperanca.png",
+        "width":  362,
+        "height":  617
+    },
+    {
+        "number":  15,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/15_diabo.png",
+        "width":  362,
+        "height":  617
+    },
+    {
+        "number":  16,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/16_torre.png",
+        "width":  362,
+        "height":  626
+    },
+    {
+        "number":  17,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/17_estrela.png",
+        "width":  363,
+        "height":  626
+    },
+    {
+        "number":  18,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/18_lua.png",
+        "width":  361,
+        "height":  626
+    },
+    {
+        "number":  19,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/19_sol.png",
+        "width":  362,
+        "height":  626
+    },
+    {
+        "number":  20,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/20_julgamento.png",
+        "width":  627,
+        "height":  760
+    },
+    {
+        "number":  21,
+        "variant":  "normal",
+        "src":  "/images/arcanos/normal/21_mundo.png",
+        "width":  627,
+        "height":  760
+    }
+]
