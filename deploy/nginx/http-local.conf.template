@@ -1,0 +1,9 @@
+log_format minimal '$request_method $uri $status $request_time';
+server_tokens off;
+access_log /var/log/nginx/access.log minimal;
+server {
+    listen 80;
+    server_name localhost;
+    include /etc/nginx/snippets/headers.conf;
+    include /etc/nginx/snippets/routes.conf;
+}

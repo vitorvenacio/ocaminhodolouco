@@ -1,0 +1,10 @@
+server_tokens off;
+access_log off;
+server {
+    listen 80;
+    server_name ${DOMAIN};
+    location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
+    location = /health { return 200 'ok'; }
+    # Certificate issuance only: never serve application traffic over HTTP.
+    location / { return 503; }
+}

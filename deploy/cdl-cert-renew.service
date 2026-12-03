@@ -1,0 +1,11 @@
+[Unit]
+Description=Renew O Caminho do Louco TLS certificates and reload Nginx
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+# Documentation installs the checkout at /opt/ocaminhodolouco.
+WorkingDirectory=/opt/ocaminhodolouco
+ExecStart=/bin/sh /opt/ocaminhodolouco/deploy/renew-certificates.sh
+TimeoutStartSec=15min

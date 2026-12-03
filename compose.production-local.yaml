@@ -1,0 +1,9 @@
+# Local HTTP smoke test ONLY. Overrides public bindings and TLS template.
+services:
+  nginx:
+    ports: !override
+      - "127.0.0.1:${LOCAL_HTTP_PORT:-18080}:80"
+    volumes: !override
+      - ./deploy/nginx/http-local.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/nginx/headers.conf:/etc/nginx/snippets/headers.conf:ro
+      - ./deploy/nginx/routes.conf:/etc/nginx/snippets/routes.conf:ro

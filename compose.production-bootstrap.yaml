@@ -1,0 +1,9 @@
+# Only ACME + health. Application traffic returns 503 until TLS is ready.
+services:
+  nginx:
+    depends_on: !override {}
+    ports: !override
+      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-80}:80"
+    volumes: !override
+      - ./deploy/nginx/bootstrap.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/acme:/var/www/acme:ro

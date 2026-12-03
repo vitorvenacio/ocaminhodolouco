@@ -1,0 +1,82 @@
+# Merge AFTER compose.yaml. Requires Compose >= 2.24.4 (!override support).
+x-runtime: &runtime
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 30s
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  security_opt: [no-new-privileges:true]
+
+services:
+  api:
+    <<: *runtime
+    image: cdl-api:${RELEASE:-local}
+    build:
+      dockerfile: deploy/api.Dockerfile
+      args:
+        SDK_IMAGE: mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+        ASPNET_IMAGE: mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a25e953272c5
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Logging__LogLevel__Microsoft.AspNetCore: Warning
+    cap_drop: [ALL]
+    mem_limit: ${API_MEMORY:-512m}
+    cpus: ${API_CPUS:-0.50}
+    pids_limit: 256
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+  frontend:
+    <<: *runtime
+    image: cdl-frontend:${RELEASE:-local}
+    build:
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        NODE_IMAGE: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+        NODE_BUILD_HEAP_MB: ${NODE_BUILD_HEAP_MB:-1536}
+    environment:
+      NODE_OPTIONS: --max-old-space-size=${NODE_RUNTIME_HEAP_MB:-768}
+      NEXT_TELEMETRY_DISABLED: "1"
+    cap_drop: [ALL]
+    mem_limit: ${FRONTEND_MEMORY:-1024m}
+    cpus: ${FRONTEND_CPUS:-1.00}
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /app/.next/cache:size=128m,uid=1000,gid=1000,mode=0700
+      - /app/.next/server/route-cache:size=32m,uid=1000,gid=1000,mode=0700
+  nginx:
+    <<: *runtime
+    image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/.env.production}
+      NGINX_ENVSUBST_FILTER: "^DOMAIN$"
+    ports: !override
+      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-80}:80"
+      - "${HTTP_BIND:-0.0.0.0}:${HTTPS_PORT:-443}:443"
+    volumes: !override
+      - ./deploy/nginx/https.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/nginx/headers.conf:/etc/nginx/snippets/headers.conf:ro
+      - ./deploy/nginx/routes.conf:/etc/nginx/snippets/routes.conf:ro
+      - ./deploy/certificates:/etc/letsencrypt:ro
+      - ./deploy/acme:/var/www/acme:ro
+    mem_limit: ${NGINX_MEMORY:-128m}
+    cpus: ${NGINX_CPUS:-0.25}
+    pids_limit: 128
+  certbot:
+    image: certbot/certbot:v5.10.0@sha256:c5698da859429ccee0fcc299a8000368198222d1f9e789ab6e388b491e8ce06d
+    profiles: [tools]
+    networks: [edge]
+    volumes:
+      - ./deploy/certificates:/etc/letsencrypt
+      - ./deploy/acme:/var/www/acme
+      - ./deploy/certbot-work:/var/lib/letsencrypt
+      - ./deploy/certbot-logs:/var/log/letsencrypt
+    mem_limit: 256m
+    cpus: 0.50
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}

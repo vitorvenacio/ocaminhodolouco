@@ -5,3 +5,12 @@
 **/.next
 .env
 .env.local
+**/.env.production
+deploy/certificates
+deploy/acme
+deploy/certbot-work
+deploy/certbot-logs
+**/.test-build
+**/*.tsbuildinfo
+deploy/validated-release
+deploy/previous-release

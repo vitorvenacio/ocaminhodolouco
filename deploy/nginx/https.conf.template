@@ -1,0 +1,22 @@
+log_format minimal '$request_method $uri $status $request_time';
+server_tokens off;
+access_log /var/log/nginx/access.log minimal;
+server {
+    listen 80;
+    server_name ${DOMAIN};
+    location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
+    location = /health { access_log off; return 200 'ok'; }
+    location / { return 308 https://${DOMAIN}$request_uri; }
+}
+server {
+    listen 443 ssl;
+    server_name ${DOMAIN};
+    ssl_certificate /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:TLS:10m;
+    ssl_session_tickets off;
+    include /etc/nginx/snippets/headers.conf;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    include /etc/nginx/snippets/routes.conf;
+}

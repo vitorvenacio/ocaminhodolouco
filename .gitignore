@@ -4,5 +4,14 @@
 **/.next/
 .env
 .env.local
+**/.env.production
+deploy/certificates/
+deploy/acme/
+deploy/certbot-work/
+deploy/certbot-logs/
 .vs/
 *.user
+**/.test-build/
+**/*.tsbuildinfo
+deploy/validated-release
+deploy/previous-release
