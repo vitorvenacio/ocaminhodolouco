@@ -50,6 +50,8 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c release/images.sha256
+          config_digest=$(cat release/config.sha256)
+          [[ "$config_digest" =~ ^[a-f0-9]{64}$ ]]
           [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
           [[ "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
           [[ "$VPS_PORT" =~ ^[0-9]+$ ]]
@@ -59,4 +61,4 @@ jobs:
           printf '%s\n' "$SSH_KEY" | ssh-add -
           unset SSH_KEY
           printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
-          ssh -T -p "$VPS_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "$VPS_USER@$VPS_HOST" "deploy $RELEASE_SHA" < release/images.tar
+          ssh -T -p "$VPS_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "$VPS_USER@$VPS_HOST" "deploy $RELEASE_SHA $config_digest" < release/images.tar

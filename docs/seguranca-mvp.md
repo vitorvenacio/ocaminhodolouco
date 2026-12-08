@@ -1,5 +1,31 @@
 # Segurança do MVP — O Caminho do Louco
 
+## Atualização de 2026-12-08 — retomada do Prompt 03
+
+Este bloco atualiza as evidências de dependências; as seções abaixo são o
+registro histórico de 2026-12-03 e não descrevem integralmente o checkout atual.
+Locks, Dockerfiles de produção, headers e testes já estavam no commit 44651e5.
+
+- Corrigidos PostCSS do Next.js para 8.5.23, sharp para 0.35.5 e
+  Microsoft.OpenApi para 2.7.5, sem alteração de major do framework.
+- npm ci/audit sem alertas; NuGet com transitivas sem vulnerabilidades
+  reportadas. Sem force, supressões ou redução do limiar do CI.
+- Typecheck, 4 testes frontend, builds Next.js/.NET/containers, ApiSmoke e
+  geração OpenAPI passaram. Evidências finais em [checkpoints](prompt-03-checkpoint.md).
+- PostCSS trata CSS do projeto; sharp continua no otimizador acessível;
+  OpenAPI gera documentos e não recebe esquemas externos. A avaliação de
+  aplicabilidade não foi usada para ignorar os pacotes afetados.
+- OpenAPI continua mapeado internamente e bloqueado pelo proxy de produção;
+  isso não substitui a correção de dependência. Restringi-lo ao ambiente de
+  desenvolvimento é pendência de endurecimento anterior, fora desta correção.
+- Varredura de imagens/SO, revisão completa de segredos e requisitos de
+  infraestrutura permanecem pendentes. Zero alertas npm/NuGet não encerra
+  toda a auditoria de segurança e não autoriza publicação.
+
+Decisões, fontes e procedimentos: [CI/CD](ci-cd.md).
+
+---
+
 Data: 2026-12-03. Base inspecionada: commit fac014a.
 
 **Auditoria em andamento. Este documento não autoriza exposição pública.**

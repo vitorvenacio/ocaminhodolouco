@@ -1,5 +1,13 @@
 # Produção — O Caminho do Louco
 
+> Atualização 2026-12-08: dependências npm/NuGet corrigidas e builds
+> revalidados na retomada do Prompt 03. Os alertas citados ao final são
+> evidências históricas de 2026-12-03. Consulte [CI/CD](../ci-cd.md) e
+> [checkpoints](../prompt-03-checkpoint.md) para o estado atual. O wrapper
+> agora prefere validated-release a RELEASE do arquivo env; RELEASE explícito
+> seleciona um candidato. Deploy manual exige digest de configuração e
+> rollback aceita somente previous-release. Nenhuma publicação foi realizada.
+
 Data: 2026-12-03. Configuração validada localmente; publicação bloqueada
 pelas pendências de segurança e infraestrutura descritas abaixo.
 

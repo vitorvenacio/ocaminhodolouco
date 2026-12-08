@@ -32,6 +32,7 @@ jobs:
           docker compose --env-file deploy/.env.example -f compose.yaml -f compose.production.yaml -f compose.production-local.yaml up -d --no-build --wait --wait-timeout 120
           node deploy/smoke.mjs http://127.0.0.1:18080
           mkdir -p release
+          sh deploy/config-digest.sh > release/config.sha256
           docker save "cdl-api:$RELEASE" "cdl-frontend:$RELEASE" -o release/images.tar
           sha256sum release/images.tar > release/images.sha256
           docker image inspect "cdl-api:$RELEASE" "cdl-frontend:$RELEASE" --format '{{.Id}} {{json .RepoTags}}' > release/images.txt
